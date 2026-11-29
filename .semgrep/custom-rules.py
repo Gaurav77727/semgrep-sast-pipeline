@@ -1,5 +1,5 @@
 # Rule tests: run with
-#   semgrep --test --config .semgrep/custom-rules.yml tests/
+#   semgrep --test .semgrep/
 import ast
 import hashlib
 import subprocess

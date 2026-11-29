@@ -1,14 +1,13 @@
-"""Small sample module that follows the secure patterns the custom rules enforce."""
+"""Small sample module that follows secure coding practices."""
 import hashlib
-import subprocess
-
-
-def list_directory(path: str) -> str:
-    """Run `ls` without invoking a shell."""
-    result = subprocess.run(["ls", path], check=True, capture_output=True, text=True)
-    return result.stdout
+import secrets
 
 
 def checksum(data: bytes) -> str:
     """Return a SHA-256 checksum."""
     return hashlib.sha256(data).hexdigest()
+
+
+def new_token(length: int = 32) -> str:
+    """Return a cryptographically secure random URL-safe token."""
+    return secrets.token_urlsafe(length)
