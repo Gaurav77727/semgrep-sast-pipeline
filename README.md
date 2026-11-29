@@ -9,6 +9,7 @@ Reference setup for **static application security testing (SAST)** with **[Semgr
 - Scans source code with the `p/default` and `p/owasp-top-ten` rule packs.
 - Adds three **custom rules** (`.semgrep/custom-rules.yml`): `subprocess` with `shell=True`, weak MD5 hashing, and `eval()` calls.
 - **Tests the custom rules** (`.semgrep/custom-rules.py`) so rule changes cannot silently break detection.
+- **Pins GitHub Actions to commit SHAs** (Semgrep flags mutable tags such as `@v4` as a supply-chain risk).
 - Fails the build on findings (`--error`) and uploads SARIF results to the **Security** tab.
 
 ## Repository layout
