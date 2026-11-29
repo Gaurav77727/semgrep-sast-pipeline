@@ -1,0 +1,3 @@
+*.sarif
+__pycache__/
+.env

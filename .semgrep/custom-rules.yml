@@ -1,0 +1,31 @@
+rules:
+  - id: python-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: >-
+      subprocess call with shell=True can lead to command injection.
+      Pass the command as a list and leave shell disabled.
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+    metadata:
+      category: security
+      cwe: "CWE-78: OS Command Injection"
+
+  - id: python-weak-hash-md5
+    languages: [python]
+    severity: WARNING
+    message: >-
+      MD5 is not collision resistant. Use hashlib.sha256 (or a password
+      hashing function such as bcrypt or argon2 for passwords).
+    pattern: hashlib.md5(...)
+    metadata:
+      category: security
+      cwe: "CWE-328: Use of Weak Hash"
+
+  - id: python-eval-call
+    languages: [python]
+    severity: ERROR
+    message: eval() executes arbitrary code. Use ast.literal_eval or a safe parser.
+    pattern: eval(...)
+    metadata:
+      category: security
+      cwe: "CWE-95: Eval Injection"
